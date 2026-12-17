@@ -160,22 +160,22 @@
 
   function revela(r) {
     const box = $('me-rev'); box.innerHTML = '';
-    const q = r.papel === 'pergunta', p = bicho(r.par_animal);
+    const q = r.papel === 'pergunta';
     const role = el('div', 'role ' + (q ? 'q' : 'r'));
     role.append(
       el('div', 'tag', q ? 'Você tem a PERGUNTA' : 'Você tem a RESPOSTA'),
       el('div', 'frase', `“${r.minha_frase}”`),
-      el('p', 'say', q ? 'Na revelação, você fala primeiro.' : 'Na revelação, espera a pergunta e responde.')
+      el('div', 'cue', q ? 'Na revelação, VOCÊ FALA PRIMEIRO.' : 'Na revelação, você NÃO fala primeiro.'),
+      el('p', 'say', q ? 'Fala tua frase em voz alta. Quem responder certo é teu par.'
+                       : 'Espera quem tem a PERGUNTA falar. Quando ouvir a frase certa, responde. Quem perguntou é teu par.')
     );
     const pair = el('div', 'pair');
     const head = el('div', 'head');
-    const hb = el('div'); hb.append(el('p', null, 'Teu par é'), el('h3', null, `${p.art} ${p.nome}`));
-    head.append(el('div', 'em', p.emoji), hb);
-    const other = el('p', 'other');
-    other.append(document.createTextNode((p.art === 'a' ? 'Ela' : 'Ele') + (q ? ' vai responder: ' : ' vai te perguntar: ')), el('b', null, `“${r.frase_par}”`));
+    const hb = el('div'); hb.append(el('p', null, 'Teu par é'), el('h3', null, 'segredo até a revelação'));
+    head.append(el('div', 'em mystery', '?'), hb);
     const ul = el('ul', 'wish');
     (r.par_presentes || []).forEach((g, i) => { const li = el('li'); li.append(el('span', null, i + 1), el('div', null, g)); ul.append(li); });
-    pair.append(head, other, el('p', 'buy', 'Compra 1 desses 4 presentes (de R$100 a R$200):'), ul);
+    pair.append(head, el('p', 'buy', 'Mas a lista dele tá aqui. Compra 1 desses 4 presentes (de R$100 a R$200):'), ul);
     box.append(role, pair, el('p', 'shh', 'Não conta pra ninguém!'));
     const back = el('a', 'btn ghost', 'Sair'); back.href = '#'; back.style.marginTop = '18px'; box.append(back);
     box.classList.remove('hide');

@@ -7,7 +7,7 @@
 <meta name="description" content="O amigo secreto da família: preenche tua ficha, guarda o código e descobre teu par.">
 <meta name="theme-color" content="#0b2a1f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=5">
 <style>
 /* HERO */
 .hero{padding:34px 0 10px;display:grid;gap:18px;justify-items:center;text-align:center}
@@ -104,10 +104,12 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
 .role .tag{font-family:"Lilita One";font-size:20px;opacity:.85}
 .role .frase{font-family:"Lilita One";font-size:clamp(30px,8.5vw,44px);margin:10px 0 6px}
 .role .say{font-weight:700}
+.role .cue{font-family:"Lilita One";font-size:22px;background:rgba(0,0,0,.16);border-radius:14px;padding:10px 12px;margin:12px 0 8px}
 .pair{margin-top:16px;background:var(--bg3);border-radius:24px;padding:20px}
 .pair .head{display:flex;align-items:center;gap:14px}
 .pair .head .em{font-size:64px;line-height:1}
 .pair .head h3{font-size:28px}
+.pair .head .mystery{width:72px;height:72px;flex:none;border-radius:20px;background:var(--bg2);border:2px dashed var(--gold);color:var(--gold);display:grid;place-items:center;font-family:"Lilita One";font-size:46px;animation:bob 2.6s ease-in-out infinite}
 .pair .other{margin-top:12px;color:var(--mute)}
 .pair .other b{color:var(--ink)}
 .wish{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
@@ -170,7 +172,7 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
       <li><span class="dot r">6</span><span>pessoas ficam com <b style="color:var(--r)">RESPOSTA</b></span></li>
       <li><span class="dot g">?</span><span>É sorteio. Ninguém escolhe.</span></li>
       <li><span class="dot g">=</span><span>Pergunta + resposta = um par. Um tirou o outro.</span></li>
-      <li><span class="dot g">!</span><span>Na revelação: um fala, o outro responde e vocês trocam o presente.</span></li>
+      <li><span class="dot g">!</span><span>Na revelação: quem tem a <b style="color:var(--q)">PERGUNTA</b> fala primeiro, quem tem a <b style="color:var(--r)">RESPOSTA</b> responde, e vocês trocam o presente.</span></li>
     </ul>
     <div class="rules">
       <span>Presente de R$100 a R$200</span><span>Você lista 4 presentes</span><span>Teu par compra 1</span><span>Nome fake de bicho</span>
@@ -267,9 +269,9 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
 </section>
 
 </main>
-<script src="config.js?v=3"></script>
-<script src="assets/fx.js?v=3"></script>
-<script src="assets/api.js?v=3"></script>
-<script src="assets/app.js?v=3"></script>
+<script src="config.js?v=5"></script>
+<script src="assets/fx.js?v=5"></script>
+<script src="assets/api.js?v=5"></script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>

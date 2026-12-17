@@ -237,8 +237,8 @@ begin
                            'total', qmt.total(), 'limite', qmt.limite());
 end $$;
 
--- "Já preenchi": cada um só vê a própria ficha (e o animal + presentes do par).
-create function public.qmt_consultar(p_codigo text) returns json
+-- "Já preenchi": cada um só vê a própria ficha e os 4 presentes do par (sem saber quem é).
+create or replace function public.qmt_consultar(p_codigo text) returns json
 language plpgsql security definer set search_path = '' as $$
 declare
   c   qmt.config;
@@ -267,8 +267,7 @@ begin
     'animal',      eu.animal,
     'papel',       eu.papel,
     'minha_frase', case when eu.papel = 'pergunta' then f.pergunta else f.resposta end,
-    'frase_par',   case when eu.papel = 'pergunta' then f.resposta else f.pergunta end,
-    'par_animal',  par.animal,
+    -- de propósito NÃO devolve o animal nem a frase do par: o mistério fica pra revelação
     'par_presentes', to_json(par.presentes));
 end $$;
 
