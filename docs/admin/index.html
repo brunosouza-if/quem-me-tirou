@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel · Quem Me Tirou?</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b2a1f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.wrap{max-width:900px}
+main.wrap{padding-top:52px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 6px;flex-wrap:wrap}
+.head h1{font-size:34px}
+.head h1 small{display:block;font-family:"Figtree";font-size:15px;color:var(--mute);font-weight:700}
+.gate{max-width:440px;margin:30px auto}
+.gate h2{font-size:32px;margin-bottom:6px}
+.gate p.mute{color:var(--mute);margin-bottom:18px}
+.gate .in{margin-bottom:12px}
+.state{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin:14px 0}
+@media(max-width:640px){.state{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:"Lilita One";font-size:64px;line-height:1}
+.big b{color:var(--gold);font-weight:400}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px;margin-bottom:10px}
+.pill.aguardando{background:#3a4a43}.pill.pronto{background:var(--gold);color:#2a1d02}.pill.sorteado{background:var(--q);color:var(--q-ink)}
+.bar{height:10px;border-radius:9px;background:var(--bg2);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .8s}
+.drawbox{display:grid;align-content:center;gap:10px}
+.drawbox p{color:var(--mute);font-size:15px}
+h2.sec{font-size:28px;margin:30px 0 12px}
+.list{display:grid;gap:10px}
+.item{background:var(--bg3);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+.item .em{font-size:38px;line-height:1}
+.item .nm{font-weight:800;font-size:19px}
+.item .meta{color:var(--mute);font-size:14px}
+.item ol{margin:6px 0 0;padding-left:20px;font-size:15px}
+.item .cod{font-family:"Lilita One";letter-spacing:2px;color:var(--gold)}
+.empty{color:var(--mute);padding:20px;text-align:center;border:2px dashed var(--line);border-radius:16px}
+.pairs{display:grid;gap:12px}
+.pr{border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:560px){.pr{grid-template-columns:minmax(0,1fr)}}
+.pr>div{padding:14px 16px}
+.pr .q{background:var(--q);color:var(--q-ink)}.pr .r{background:var(--r);color:#fff}
+.pr .lbl{font-weight:800;font-size:13px;opacity:.8}
+.pr .who{font-family:"Lilita One";font-size:24px;margin:2px 0}
+.pr .fr{font-weight:700}
+.danger{margin:34px 0 10px;border:2px solid #6b2a2a;border-radius:18px;padding:18px}
+.danger h3{font-size:22px;margin-bottom:6px;color:#ffb3b3}
+.danger p{color:var(--mute);font-size:15px;margin-bottom:12px}
+.danger .row{display:flex;gap:10px;flex-wrap:wrap}
+.btn.warn{background:transparent;border:2px solid var(--r);color:#ffb3b3}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head">
+    <h1>Painel do organizador<small>Operação: Quem Me Tirou?</small></h1>
+    <button class="btn ghost small hide" id="sair">Sair</button>
+  </div>
+
+  <!-- criar PIN -->
+  <form class="gate panel hide" id="g-new" novalidate>
+    <h2>Cria teu PIN</h2>
+    <p class="mute">Primeiro acesso. Esse PIN protege o painel. Mínimo 6 caracteres, e não esquece!</p>
+    <label for="pin1">PIN novo</label><input class="in" id="pin1" type="password" autocomplete="new-password" minlength="6">
+    <label for="pin2">Repete o PIN</label><input class="in" id="pin2" type="password" autocomplete="new-password" minlength="6">
+    <p class="err" id="e-new" role="alert"></p>
+    <button class="btn main" type="submit">Criar PIN e entrar</button>
+  </form>
+
+  <!-- entrar -->
+  <form class="gate panel hide" id="g-in" novalidate>
+    <h2>Entrar</h2>
+    <p class="mute">Só quem organiza tem o PIN.</p>
+    <label for="pin">PIN</label><input class="in" id="pin" type="password" autocomplete="current-password">
+    <p class="err" id="e-in" role="alert"></p>
+    <button class="btn main" type="submit">Entrar</button>
+  </form>
+
+  <p class="gate" id="loading" style="text-align:center;color:var(--mute)">Carregando…</p>
+
+  <!-- painel -->
+  <section id="panel" class="hide">
+    <div class="state">
+      <div class="panel">
+        <span class="pill" id="pill"></span>
+        <div class="big"><b id="tot">0</b> de <span id="lim">12</span></div>
+        <div style="color:var(--mute)">fichas lacradas</div>
+        <div class="bar"><i id="bar" style="width:0"></i></div>
+      </div>
+      <div class="panel drawbox">
+        <button class="btn main" id="sortear" disabled>Sortear os 6 pares</button>
+        <p id="draw-hint"></p>
+      </div>
+    </div>
+
+    <div id="pares-box" class="hide">
+      <h2 class="sec">Os 6 pares</h2>
+      <div class="pairs" id="pares"></div>
+    </div>
+
+    <h2 class="sec">Fichas</h2>
+    <div class="list" id="fichas"></div>
+
+    <div class="danger">
+      <h3>Zona de perigo</h3>
+      <p>Resetar o sorteio desfaz os pares e reabre as fichas. Apagar tudo zera o jogo (o PIN continua).</p>
+      <div class="row">
+        <button class="btn warn small" id="reset">Resetar sorteio</button>
+        <button class="btn warn small" id="wipe">Apagar todas as fichas</button>
+      </div>
+    </div>
+    <p style="color:var(--mute);text-align:center;margin:26px 0">A sessão expira sozinha em 6 horas.</p>
+  </section>
+</main>
+<script src="../config.js"></script>
+<script src="../assets/fx.js"></script>
+<script src="../assets/api.js"></script>
+<script src="../assets/admin.js"></script>
+</body>
+</html>

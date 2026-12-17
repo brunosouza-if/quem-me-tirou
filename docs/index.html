@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operação: Quem Me Tirou?</title>
+<meta name="description" content="O amigo secreto da família: preenche tua ficha, guarda o código e descobre teu par.">
+<meta name="theme-color" content="#0b2a1f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* HERO */
+.hero{padding:34px 0 10px;display:grid;gap:18px;justify-items:center;text-align:center}
+.hero h1{font-size:clamp(40px,11vw,68px);color:var(--ink)}
+.hero h1 .op{display:block;font-size:.48em;color:var(--gold);margin-bottom:6px}
+.hero .sub{font-size:19px;color:var(--mute);max-width:30ch}
+.boxart{width:min(250px,64vw);height:auto;margin:4px auto 0;overflow:visible}
+.boxart .lid{animation:lid 3.2s ease-in-out infinite;transform-origin:150px 108px}
+.boxart .eyes{animation:look 3.2s ease-in-out infinite}
+@keyframes lid{0%,100%{transform:translateY(0) rotate(0)}20%,70%{transform:translateY(-26px) rotate(-6deg)}}
+@keyframes look{0%,100%,15%{transform:translate(0,14px);opacity:0}22%{transform:translate(0,0);opacity:1}35%{transform:translate(-9px,0)}50%{transform:translate(9px,0)}62%{transform:translate(0,0);opacity:1}72%{transform:translate(0,14px);opacity:0}}
+.float{position:absolute;z-index:0;pointer-events:none;opacity:.35;animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.cta{display:grid;gap:12px;width:100%;max-width:420px;margin-top:6px}
+
+/* CONTADOR */
+.count{margin:30px 0 8px;text-align:center}
+.count .num{font-family:"Lilita One";font-size:54px;line-height:1}
+.count .num b{color:var(--gold);font-weight:400}
+.count p{color:var(--mute);margin-top:4px}
+.pips{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:16px auto 0;max-width:460px}
+.pip{aspect-ratio:1;border-radius:7px;background:var(--bg2);border:2px dashed var(--line);transition:all .4s}
+.pip.on{background:var(--gold);border:2px solid var(--gold);animation:pop .4s backwards}
+.bar{height:10px;border-radius:9px;background:var(--bg2);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--q),var(--gold),var(--r));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+
+/* COMO FUNCIONA */
+.how{margin:34px 0 10px}
+.how h2{font-size:32px;margin-bottom:14px}
+.how ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.how li{display:flex;gap:12px;align-items:flex-start;background:var(--bg3);padding:14px 16px;border-radius:14px}
+.how li .dot{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px}
+.dot.q{background:var(--q);color:var(--q-ink)}.dot.r{background:var(--r);color:#fff}.dot.g{background:var(--gold);color:#2a1d02}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rules span{border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px}
+footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
+
+/* ETAPAS */
+.top{display:flex;align-items:center;gap:10px;padding:18px 0 8px}
+.top .back{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:none;cursor:pointer;font-size:22px;flex:none}
+.top h2{font-size:28px}
+.steps{display:flex;gap:8px;margin:8px 0 22px}
+.steps div{flex:1;text-align:center;font-weight:800;font-size:14px;color:var(--mute)}
+.steps div::before{content:"";display:block;height:6px;border-radius:6px;background:var(--line);margin-bottom:8px;transition:background .3s}
+.steps div.on{color:var(--ink)}.steps div.on::before{background:var(--gold)}
+.step{animation:slide .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.step h3{font-size:30px;margin-bottom:6px}
+.step .hint{color:var(--mute);margin-bottom:18px}
+.price{display:inline-block;background:var(--gold);color:#2a1d02;font-weight:800;border-radius:10px;padding:2px 10px}
+.gifts{display:grid;gap:14px;margin-bottom:6px}
+.gifts .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--bg3);margin-right:6px;font-size:14px}
+.review{background:var(--bg3);border-radius:var(--rad);padding:18px;margin-bottom:16px}
+.review .who{font-family:"Lilita One";font-size:30px}
+.review ol{margin:10px 0 0;padding-left:22px}
+.review li{margin:4px 0}
+.warn{background:rgba(216,178,90,.12);border:1.5px solid rgba(216,178,90,.45);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-weight:600}
+.actions{display:grid;gap:10px;margin-top:18px}
+
+/* CARTÃO DO BICHO (vira) */
+.card{perspective:1200px;width:min(320px,86vw);height:400px;margin:10px auto 0}
+.card .in3d{position:relative;width:100%;height:100%;transition:transform 1s cubic-bezier(.3,1.4,.4,1);transform-style:preserve-3d}
+.card.flip .in3d{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;text-align:center;padding:24px}
+.face.front{background:repeating-linear-gradient(45deg,#7c1d1d 0 18px,#8f2424 18px 36px);border:3px solid var(--gold)}
+.face.front .seal{width:110px;height:110px;border-radius:50%;background:var(--gold);color:#5a1010;display:grid;place-items:center;font-family:"Lilita One";font-size:22px;line-height:1;box-shadow:0 0 0 8px rgba(216,178,90,.3);transform:rotate(-12deg)}
+.face.back{background:var(--ink);color:var(--bg);transform:rotateY(180deg);align-content:center;gap:6px}
+.face.back .em{font-size:96px;line-height:1.1}
+.face.back .an{font-family:"Lilita One";font-size:36px}
+.face.back small{font-weight:700;color:#4e6b5e}
+.code{font-family:"Lilita One";font-size:clamp(34px,10vw,44px);letter-spacing:3px;background:var(--bg);color:var(--gold);border-radius:14px;padding:6px 14px;margin-top:6px}
+.done{text-align:center}
+.done h2{font-size:38px;margin:18px 0 4px}
+.keep{font-size:18px;margin:16px auto 0;max-width:34ch;font-weight:700}
+
+/* CONSULTA */
+.codein{text-transform:uppercase;letter-spacing:4px;text-align:center;font-family:"Lilita One";font-size:30px}
+.me{text-align:center;padding:24px 0}
+.me .em{font-size:92px;line-height:1.1;display:inline-block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.me h2{font-size:34px;margin:6px 0 10px}
+.wait{color:var(--mute);font-size:18px}
+.suspense{text-align:center;padding:30px 0}
+.suspense .gift{font-size:110px;display:inline-block}
+.suspense .gift.shake{animation:shake .5s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) scale(1.05)}75%{transform:rotate(12deg) scale(1.05)}}
+.suspense h2{font-size:38px;margin:10px 0 8px}
+
+/* REVELAÇÃO */
+.reveal{padding:10px 0 20px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.role{border-radius:24px;padding:22px 20px;text-align:center}
+.role.q{background:var(--q);color:var(--q-ink)}
+.role.r{background:var(--r);color:#fff}
+.role .tag{font-family:"Lilita One";font-size:20px;opacity:.85}
+.role .frase{font-family:"Lilita One";font-size:clamp(30px,8.5vw,44px);margin:10px 0 6px}
+.role .say{font-weight:700}
+.pair{margin-top:16px;background:var(--bg3);border-radius:24px;padding:20px}
+.pair .head{display:flex;align-items:center;gap:14px}
+.pair .head .em{font-size:64px;line-height:1}
+.pair .head h3{font-size:28px}
+.pair .other{margin-top:12px;color:var(--mute)}
+.pair .other b{color:var(--ink)}
+.wish{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.wish li{background:var(--bg2);border-radius:14px;padding:12px 14px;display:flex;gap:10px;font-weight:700}
+.wish li span{color:var(--gold);font-family:"Lilita One";font-size:20px;line-height:1.2}
+.buy{margin-top:14px;font-weight:800}
+.shh{margin-top:16px;text-align:center;font-family:"Lilita One";font-size:24px;color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+
+<!-- ======================= HOME ======================= -->
+<section id="v-home" class="wrap" style="position:relative">
+  <svg class="float" style="left:-4px;top:120px" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="14" width="32" height="24" rx="3" fill="#ff4d4d"/><rect x="2" y="9" width="36" height="8" rx="2" fill="#c23232"/><rect x="17" y="9" width="6" height="29" fill="#d8b25a"/></svg>
+  <svg class="float" style="right:2px;top:300px;animation-delay:-3s" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="15" fill="#35d873"/><rect x="16" y="3" width="8" height="6" rx="2" fill="#d8b25a"/></svg>
+  <svg class="float" style="right:24px;top:70px;animation-delay:-6s" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="15" fill="#d8b25a"/><rect x="16" y="3" width="8" height="6" rx="2" fill="#f4efe1"/></svg>
+
+  <div class="hero">
+    <svg class="boxart" viewBox="0 0 300 260" role="img" aria-label="Uma caixa de presente com olhinhos espiando de dentro">
+      <ellipse cx="150" cy="248" rx="110" ry="10" fill="#06170f"/>
+      <g class="eyes">
+        <ellipse cx="126" cy="100" rx="15" ry="17" fill="#fff"/><ellipse cx="174" cy="100" rx="15" ry="17" fill="#fff"/>
+        <circle cx="130" cy="103" r="7" fill="#111"/><circle cx="178" cy="103" r="7" fill="#111"/>
+      </g>
+      <rect x="54" y="112" width="192" height="134" rx="10" fill="#d93838"/>
+      <rect x="54" y="112" width="192" height="134" rx="10" fill="url(#dots)"/>
+      <rect x="136" y="112" width="28" height="134" fill="#d8b25a"/>
+      <g class="lid">
+        <rect x="40" y="86" width="220" height="34" rx="8" fill="#b52a2a"/>
+        <rect x="136" y="86" width="28" height="34" fill="#e7c46e"/>
+        <path d="M150 86 C120 40 84 58 104 80 C112 88 136 88 150 86 Z" fill="#e7c46e"/>
+        <path d="M150 86 C180 40 216 58 196 80 C188 88 164 88 150 86 Z" fill="#d8b25a"/>
+        <circle cx="150" cy="84" r="10" fill="#c79d3f"/>
+        <g transform="translate(212 40) rotate(14)">
+          <rect x="0" y="0" width="58" height="38" rx="6" fill="#f4efe1"/>
+          <text x="29" y="30" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="30" fill="#0b2a1f">?</text>
+        </g>
+      </g>
+      <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.5" fill="#ffffff" opacity=".18"/></pattern></defs>
+    </svg>
+    <h1><span class="op">Operação:</span>Quem Me Tirou?</h1>
+    <p class="sub">O amigo secreto mais desconfiado da família. Ninguém escolhe nada. Nem você.</p>
+    <div class="cta">
+      <a class="btn main" href="#ficha" id="go-ficha">Preencher minha ficha</a>
+      <a class="btn ghost" href="#consultar">Já preenchi</a>
+    </div>
+  </div>
+
+  <div class="count" aria-live="polite">
+    <div class="num"><b id="c-num">0</b> de <span id="c-lim">12</span></div>
+    <p id="c-txt">fichas lacradas</p>
+    <div class="pips" id="pips" aria-hidden="true"></div>
+  </div>
+
+  <div class="how">
+    <h2>Como funciona</h2>
+    <ul>
+      <li><span class="dot q">6</span><span>pessoas ficam com <b style="color:var(--q)">PERGUNTA</b></span></li>
+      <li><span class="dot r">6</span><span>pessoas ficam com <b style="color:var(--r)">RESPOSTA</b></span></li>
+      <li><span class="dot g">?</span><span>É sorteio. Ninguém escolhe.</span></li>
+      <li><span class="dot g">=</span><span>Pergunta + resposta = um par. Um tirou o outro.</span></li>
+      <li><span class="dot g">!</span><span>Na revelação: um fala, o outro responde e vocês trocam o presente.</span></li>
+    </ul>
+    <div class="rules">
+      <span>Presente de R$100 a R$200</span><span>Você lista 4 presentes</span><span>Teu par compra 1</span><span>Nome fake de bicho</span>
+    </div>
+  </div>
+  <footer>Feito pra família rir. E desconfiar de todo mundo.</footer>
+</section>
+
+<!-- ======================= FICHA ======================= -->
+<section id="v-ficha" class="wrap hide">
+  <div class="top"><button class="back" id="f-back" aria-label="Voltar">←</button><h2>Minha ficha</h2></div>
+  <div class="steps" aria-hidden="true"><div id="s1">Nome</div><div id="s2">Presentes</div><div id="s3">Lacrar</div></div>
+
+  <form id="f-1" class="step" novalidate>
+    <h3>Quem é você?</h3>
+    <p class="hint">Nome ou apelido. Ninguém vai ver, só quem organiza.</p>
+    <label for="nome">Nome ou apelido</label>
+    <input class="in" id="nome" name="nome" maxlength="30" autocomplete="given-name" placeholder="Ex.: Tia Cida">
+    <p class="err" id="e-1" role="alert"></p>
+    <div class="actions"><button class="btn main" type="submit">Continuar</button></div>
+  </form>
+
+  <form id="f-2" class="step hide" novalidate>
+    <h3>4 presentes que você quer</h3>
+    <p class="hint">Cada um entre <span class="price">R$100 e R$200</span>. Teu par escolhe 1 pra comprar.</p>
+    <div class="gifts">
+      <div><label for="p1"><span class="n">1</span>Presente 1</label><input class="in" id="p1" maxlength="120" placeholder="Ex.: Fone bluetooth JBL"></div>
+      <div><label for="p2"><span class="n">2</span>Presente 2</label><input class="in" id="p2" maxlength="120" placeholder="Ex.: Perfume Natura Kaiak"></div>
+      <div><label for="p3"><span class="n">3</span>Presente 3</label><input class="in" id="p3" maxlength="120" placeholder="Ex.: Camisa do meu time, tam. G"></div>
+      <div><label for="p4"><span class="n">4</span>Presente 4</label><input class="in" id="p4" maxlength="120" placeholder="Ex.: Kit de churrasco com tábua"></div>
+    </div>
+    <p class="err" id="e-2" role="alert"></p>
+    <div class="actions"><button class="btn main" type="submit">Continuar</button></div>
+  </form>
+
+  <form id="f-3" class="step hide" novalidate>
+    <h3>Confere e lacra</h3>
+    <div class="review"><div class="who" id="r-nome"></div><ol id="r-pres"></ol></div>
+    <p class="warn">Depois de lacrar não dá pra mudar. Tá tudo certo?</p>
+    <p class="err" id="e-3" role="alert"></p>
+    <div class="actions">
+      <button class="btn main" type="submit" id="lacrar">Lacrar minha ficha</button>
+      <button class="btn ghost" type="button" id="f-edit">Quero mudar algo</button>
+    </div>
+  </form>
+</section>
+
+<!-- ======================= SUCESSO ======================= -->
+<section id="v-ok" class="wrap hide done">
+  <h2>Ficha lacrada!</h2>
+  <p class="wait">Agora você é…</p>
+  <div class="card" id="card">
+    <div class="in3d">
+      <div class="face front"><div class="seal">LACRADO</div></div>
+      <div class="face back"><div class="em" id="ok-em"></div><div class="an" id="ok-an"></div><small>teu código secreto</small><div class="code" id="ok-code"></div></div>
+    </div>
+  </div>
+  <p class="keep">Guarda esse código, é com ele que você descobre teu par. Tira um print!</p>
+  <div class="actions" style="max-width:420px;margin:18px auto 0">
+    <button class="btn main" id="ok-copy">Copiar código</button>
+    <a class="btn ghost" href="#">Voltar pro início</a>
+  </div>
+</section>
+
+<!-- ======================= CONSULTAR ======================= -->
+<section id="v-consultar" class="wrap hide">
+  <div class="top"><a class="back btn ghost" style="width:48px;min-height:48px;padding:0" href="#" aria-label="Voltar">←</a><h2>Já preenchi</h2></div>
+  <form id="f-cod" novalidate style="margin-top:20px">
+    <label for="cod">Teu código secreto</label>
+    <input class="in codein" id="cod" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">
+    <p class="err" id="e-cod" role="alert"></p>
+    <div class="actions"><button class="btn main" type="submit">Entrar</button></div>
+  </form>
+  <p class="wait" style="margin-top:22px;text-align:center">Perdeu o código? Fala com quem organizou.</p>
+</section>
+
+<!-- ======================= MINHA FICHA ======================= -->
+<section id="v-me" class="wrap hide">
+  <div class="top"><a class="back btn ghost" style="width:48px;min-height:48px;padding:0" href="#" aria-label="Sair">←</a><h2 id="me-title">Tua ficha</h2></div>
+  <div id="me-wait" class="me hide">
+    <div class="em" id="w-em"></div>
+    <h2 id="w-an"></h2>
+    <p class="wait" id="w-txt"></p>
+    <div class="bar" style="max-width:420px;margin:18px auto 0"><i id="w-bar"></i></div>
+    <button class="btn ghost" id="w-refresh" style="max-width:420px;margin:24px auto 0">Atualizar</button>
+  </div>
+  <div id="me-sus" class="suspense hide">
+    <div class="gift" id="sus-gift" aria-hidden="true">🎁</div>
+    <h2>O sorteio rolou.</h2>
+    <p class="wait">Preparado pra descobrir? Olha pros lados antes.</p>
+    <div class="actions" style="max-width:420px;margin:24px auto 0"><button class="btn main" id="sus-go">Revelar meu par</button></div>
+  </div>
+  <div id="me-rev" class="reveal hide"></div>
+</section>
+
+</main>
+<script src="config.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
