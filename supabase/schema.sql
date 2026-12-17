@@ -209,7 +209,7 @@ begin
     raise exception 'NOME_REPETIDO';
   end if;
 
-  if coalesce(p_genero, '') not in ('M', 'F') then raise exception 'GENERO_INVALIDO'; end if;
+  if p_genero is not null and p_genero not in ('M', 'F') then raise exception 'GENERO_INVALIDO'; end if;  -- o site sempre manda; nulo só aceita pra não travar versão antiga em cache
 
   if p_presentes is null or coalesce(array_length(p_presentes, 1), 0) <> 4 then
     raise exception 'PRESENTES_INVALIDOS';
