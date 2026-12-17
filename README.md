@@ -9,7 +9,7 @@ Amigo secreto da família: 12 pessoas, 6 pares, PERGUNTA (verde) × RESPOSTA (ve
   - O site só chama funções `public.qmt_*` (SECURITY DEFINER) que devolvem o mínimo:
     contador, a ficha de quem tem o código, e o painel para quem tem sessão de admin.
   - Sorteio no banco, transacional (trava a linha de config) e idempotente.
-  - PIN com bcrypt (`pgcrypto`), sessão de 6 h, rate limit por IP em cadastro, consulta e login.
+  - PIN com bcrypt (`pgcrypto`), sessão de 48 h, rate limit por IP em cadastro, consulta e login.
 
 ## Variáveis (o único lugar)
 `docs/config.js`

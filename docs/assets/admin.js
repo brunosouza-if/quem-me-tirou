@@ -5,8 +5,8 @@
 
   const KEY = 'qmt_admin_token';
   let token = null;
-  try { token = sessionStorage.getItem(KEY); } catch (e) { }
-  const salva = t => { token = t; try { t ? sessionStorage.setItem(KEY, t) : sessionStorage.removeItem(KEY); } catch (e) { } };
+  try { token = localStorage.getItem(KEY); } catch (e) { }
+  const salva = t => { token = t; try { t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY); } catch (e) { } };
 
   function tela(id) {
     ['g-new', 'g-in', 'panel', 'loading'].forEach(x => $(x).classList.toggle('hide', x !== id));

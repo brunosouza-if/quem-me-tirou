@@ -135,11 +135,11 @@ create function qmt.hash_token(t text) returns text language sql immutable as $$
   select encode(extensions.digest(t, 'sha256'), 'hex')
 $$;
 
-create function qmt.nova_sessao() returns text language plpgsql volatile as $$
+create or replace function qmt.nova_sessao() returns text language plpgsql volatile as $$
 declare t text := encode(extensions.gen_random_bytes(32), 'hex');
 begin
   delete from qmt.sessoes where expira_em < now();
-  insert into qmt.sessoes values (qmt.hash_token(t), now() + interval '6 hours');
+  insert into qmt.sessoes values (qmt.hash_token(t), now() + interval '48 hours');
   return t;
 end $$;
 
