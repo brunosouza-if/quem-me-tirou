@@ -4,7 +4,7 @@
   FX.lights(); FX.snow();
 
   const VIEWS = ['home', 'ficha', 'ok', 'consultar', 'me'];
-  let ficha = { nome: '', presentes: ['', '', '', ''] };
+  let ficha = { nome: '', genero: '', presentes: ['', '', '', ''] };
   let meuCodigo = null, ultimo = null;
 
   function show(v) {
@@ -52,7 +52,7 @@
     const f = $('f-' + n).querySelector('input');
     if (f) setTimeout(() => f.focus(), 60);
     if (n === 3) {
-      $('r-nome').textContent = ficha.nome;
+      $('r-nome').textContent = ficha.nome + (ficha.genero === 'F' ? ' · Feminino' : ' · Masculino');
       const ol = $('r-pres'); ol.innerHTML = '';
       ficha.presentes.forEach(p => { const li = document.createElement('li'); li.textContent = p; ol.append(li); });
     }
@@ -69,8 +69,16 @@
     const v = limpa($('nome').value);
     $('nome').classList.toggle('bad', v.length < 2);
     if (v.length < 2) { $('e-1').textContent = 'Coloca teu nome ou apelido (pelo menos 2 letras).'; return; }
-    $('e-1').textContent = ''; ficha.nome = v; step(2);
+    const g = document.querySelector('input[name="genero"]:checked');
+    document.querySelector('.sex').classList.toggle('bad', !g);
+    if (!g) { $('e-1').textContent = 'Marca se você é masculino ou feminino.'; return; }
+    $('e-1').textContent = ''; ficha.nome = v; ficha.genero = g.value; step(2);
   });
+
+  document.querySelectorAll('input[name="genero"]').forEach(r => r.addEventListener('change', () => {
+    document.querySelector('.sex').classList.remove('bad');
+    if ($('e-1').textContent.includes('masculino')) $('e-1').textContent = '';
+  }));
 
   $('f-2').addEventListener('submit', e => {
     e.preventDefault();
@@ -91,10 +99,11 @@
     const b = $('lacrar'); if (b.disabled) return;
     b.disabled = true; b.textContent = 'Lacrando…'; $('e-3').textContent = '';
     try {
-      const r = await rpc('qmt_cadastrar', { p_nome: ficha.nome, p_presentes: ficha.presentes });
+      const r = await rpc('qmt_cadastrar', { p_nome: ficha.nome, p_presentes: ficha.presentes, p_genero: ficha.genero });
       ultimo = r;
       ['nome', 'p1', 'p2', 'p3', 'p4'].forEach(id => $(id).value = '');
-      ficha = { nome: '', presentes: ['', '', '', ''] };
+      ['g-m', 'g-f'].forEach(id => $(id).checked = false);
+      ficha = { nome: '', genero: '', presentes: ['', '', '', ''] };
       sucesso(r);
     } catch (err) {
       $('e-3').textContent = err.message;
@@ -172,10 +181,12 @@
     const pair = el('div', 'pair');
     const head = el('div', 'head');
     const hb = el('div'); hb.append(el('p', null, 'Teu par é'), el('h3', null, 'segredo até a revelação'));
+    if (r.par_genero) hb.append(el('span', 'sexo', r.par_genero === 'F' ? 'Sexo feminino' : 'Sexo masculino'));
+    const dele = r.par_genero === 'F' ? 'dela' : r.par_genero === 'M' ? 'dele' : 'do teu par';
     head.append(el('div', 'em mystery', '?'), hb);
     const ul = el('ul', 'wish');
     (r.par_presentes || []).forEach((g, i) => { const li = el('li'); li.append(el('span', null, i + 1), el('div', null, g)); ul.append(li); });
-    pair.append(head, el('p', 'buy', 'Mas a lista dele tá aqui. Compra 1 desses 4 presentes (de R$100 a R$200):'), ul);
+    pair.append(head, el('p', 'buy', `Mas a lista ${dele} tá aqui. Compra 1 desses 4 presentes (de R$100 a R$200):`), ul);
     box.append(role, pair, el('p', 'shh', 'Não conta pra ninguém!'));
     const back = el('a', 'btn ghost', 'Sair'); back.href = '#'; back.style.marginTop = '18px'; box.append(back);
     box.classList.remove('hide');

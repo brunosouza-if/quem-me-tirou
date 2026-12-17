@@ -9,6 +9,7 @@
     LOTADO: 'As 12 fichas já foram lacradas. Fala com quem organizou.',
     NOME_INVALIDO: 'Coloca um nome ou apelido (de 2 a 30 letras).',
     NOME_REPETIDO: 'Já tem alguém com esse nome. Usa um apelido diferente.',
+    GENERO_INVALIDO: 'Marca se você é masculino ou feminino.',
     PRESENTES_INVALIDOS: 'Preenche os 4 presentes (cada um com pelo menos 3 letras).',
     CODIGO_NAO_ACHADO: 'Não achei esse código. Confere as letras e tenta de novo.',
     PIN_CURTO: 'O PIN precisa ter pelo menos 6 caracteres.',

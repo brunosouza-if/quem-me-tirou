@@ -29,6 +29,7 @@ create table qmt.fichas (
   animal     text not null unique,
   codigo     text not null unique,
   presentes  text[] not null check (array_length(presentes, 1) = 4),
+  genero     text check (genero in ('M','F')),   -- M = masculino, F = feminino
   criado_em  timestamptz not null default now(),
   papel      text check (papel in ('pergunta','resposta')),
   frase_num  int  check (frase_num between 1 and 6),
@@ -162,6 +163,7 @@ $$;
 -- =====================================================================
 drop function if exists public.qmt_estado();
 drop function if exists public.qmt_cadastrar(text, text[]);
+drop function if exists public.qmt_cadastrar(text, text[], text);
 drop function if exists public.qmt_consultar(text);
 drop function if exists public.qmt_admin_criar_pin(text);
 drop function if exists public.qmt_admin_entrar(text);
@@ -184,7 +186,7 @@ language sql security definer set search_path = '' stable as $$
 $$;
 
 -- Lacrar a ficha.
-create function public.qmt_cadastrar(p_nome text, p_presentes text[]) returns json
+create function public.qmt_cadastrar(p_nome text, p_presentes text[], p_genero text default null) returns json
 language plpgsql security definer set search_path = '' as $$
 declare
   c        qmt.config;
@@ -206,6 +208,8 @@ begin
   if exists (select 1 from qmt.fichas where nome_norm = qmt.normaliza(v_nome)) then
     raise exception 'NOME_REPETIDO';
   end if;
+
+  if coalesce(p_genero, '') not in ('M', 'F') then raise exception 'GENERO_INVALIDO'; end if;
 
   if p_presentes is null or coalesce(array_length(p_presentes, 1), 0) <> 4 then
     raise exception 'PRESENTES_INVALIDOS';
@@ -230,8 +234,8 @@ begin
     exit when not exists (select 1 from qmt.fichas where codigo = v_codigo);
   end loop;
 
-  insert into qmt.fichas (nome, nome_norm, animal, codigo, presentes)
-  values (v_nome, qmt.normaliza(v_nome), v_animal, v_codigo, v_pres);
+  insert into qmt.fichas (nome, nome_norm, animal, codigo, presentes, genero)
+  values (v_nome, qmt.normaliza(v_nome), v_animal, v_codigo, v_pres, p_genero);
 
   return json_build_object('animal', v_animal, 'codigo', v_codigo,
                            'total', qmt.total(), 'limite', qmt.limite());
@@ -268,6 +272,7 @@ begin
     'papel',       eu.papel,
     'minha_frase', case when eu.papel = 'pergunta' then f.pergunta else f.resposta end,
     -- de propósito NÃO devolve o animal nem a frase do par: o mistério fica pra revelação
+    'par_genero',  par.genero,
     'par_presentes', to_json(par.presentes));
 end $$;
 
@@ -321,15 +326,15 @@ begin
     'fichas', coalesce((
        select json_agg(json_build_object(
                 'id', f.id, 'nome', f.nome, 'animal', f.animal, 'codigo', f.codigo,
-                'presentes', f.presentes, 'criado_em', f.criado_em)
+                'presentes', f.presentes, 'genero', f.genero, 'criado_em', f.criado_em)
               order by f.criado_em)
        from qmt.fichas f), '[]'::json),
     'pares', coalesce((
        select json_agg(json_build_object(
                 'num', fr.num,
                 'pergunta_frase', fr.pergunta, 'resposta_frase', fr.resposta,
-                'pergunta_nome', p.nome, 'pergunta_animal', p.animal,
-                'resposta_nome', r.nome, 'resposta_animal', r.animal)
+                'pergunta_nome', p.nome, 'pergunta_animal', p.animal, 'pergunta_genero', p.genero,
+                'resposta_nome', r.nome, 'resposta_animal', r.animal, 'resposta_genero', r.genero)
               order by fr.num)
        from qmt.fichas p
        join qmt.fichas r on r.id = p.par_id
@@ -412,7 +417,7 @@ do $$
 declare f text;
 begin
   foreach f in array array[
-    'qmt_estado()', 'qmt_cadastrar(text, text[])', 'qmt_consultar(text)',
+    'qmt_estado()', 'qmt_cadastrar(text, text[], text)', 'qmt_consultar(text)',
     'qmt_admin_criar_pin(text)', 'qmt_admin_entrar(text)', 'qmt_admin_sair(text)',
     'qmt_admin_painel(text)', 'qmt_admin_excluir(text, uuid)', 'qmt_admin_sortear(text)',
     'qmt_admin_resetar_sorteio(text, text)', 'qmt_admin_apagar_tudo(text, text)']

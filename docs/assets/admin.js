@@ -95,8 +95,8 @@
       const row = el('div', 'pr');
       const a = el('div', 'q'), b = el('div', 'r');
       const qa = bicho(p.pergunta_animal), ra = bicho(p.resposta_animal);
-      a.append(el('div', 'lbl', `Par ${p.num} · PERGUNTA`), el('div', 'who', `${p.pergunta_nome}`), el('div', null, `${qa.emoji} ${qa.nome}`), el('div', 'fr', `“${p.pergunta_frase}”`));
-      b.append(el('div', 'lbl', 'RESPOSTA'), el('div', 'who', `${p.resposta_nome}`), el('div', null, `${ra.emoji} ${ra.nome}`), el('div', 'fr', `“${p.resposta_frase}”`));
+      a.append(el('div', 'lbl', `Par ${p.num} · PERGUNTA`), el('div', 'who', `${p.pergunta_nome}`), el('div', null, `${qa.emoji} ${qa.nome}${p.pergunta_genero ? ' · ' + (p.pergunta_genero === 'F' ? 'Fem.' : 'Masc.') : ''}`), el('div', 'fr', `“${p.pergunta_frase}”`));
+      b.append(el('div', 'lbl', 'RESPOSTA'), el('div', 'who', `${p.resposta_nome}`), el('div', null, `${ra.emoji} ${ra.nome}${p.resposta_genero ? ' · ' + (p.resposta_genero === 'F' ? 'Fem.' : 'Masc.') : ''}`), el('div', 'fr', `“${p.resposta_frase}”`));
       row.append(a, b); pb.append(row);
     });
 
@@ -111,7 +111,8 @@
       const cod = el('button', 'link', 'Mostrar código');
       cod.style.padding = '6px 0';
       cod.onclick = () => { cod.replaceWith(el('span', 'cod', f.codigo)); };
-      mid.append(el('div', 'nm', f.nome), el('div', 'meta', `${a.nome} · ${dt}`), ol, cod);
+      const sx = f.genero === 'F' ? 'Feminino' : f.genero === 'M' ? 'Masculino' : 'Sexo não informado';
+      mid.append(el('div', 'nm', f.nome), el('div', 'meta', `${a.nome} · ${sx} · ${dt}`), ol, cod);
       const del = el('button', 'btn warn small', 'Excluir');
       del.disabled = d.estado === 'sorteado';
       del.setAttribute('aria-label', 'Excluir ficha de ' + f.nome);

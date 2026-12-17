@@ -7,7 +7,7 @@
 <meta name="description" content="O amigo secreto da família: preenche tua ficha, guarda o código e descobre teu par.">
 <meta name="theme-color" content="#0b2a1f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 <style>
 /* HERO */
 .hero{padding:34px 0 10px;display:grid;gap:18px;justify-items:center;text-align:center}
@@ -57,6 +57,14 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
 @keyframes slide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 .step h3{font-size:30px;margin-bottom:6px}
 .step .hint{color:var(--mute);margin-bottom:18px}
+.sex{border:0;padding:0;margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sex legend{font-weight:700;margin-bottom:6px;padding:0}
+.sex label{margin:0;cursor:pointer}
+.sex input{position:absolute;opacity:0;width:1px;height:1px}
+.sex span{display:grid;place-items:center;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:18px;transition:all .2s}
+.sex input:checked+span{background:var(--gold);border-color:var(--gold);color:#2a1d02;transform:scale(1.03)}
+.sex input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
+.sex.bad span{border-color:var(--r)}
 .price{display:inline-block;background:var(--gold);color:#2a1d02;font-weight:800;border-radius:10px;padding:2px 10px}
 .gifts{display:grid;gap:14px;margin-bottom:6px}
 .gifts .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--bg3);margin-right:6px;font-size:14px}
@@ -109,6 +117,7 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
 .pair .head{display:flex;align-items:center;gap:14px}
 .pair .head .em{font-size:64px;line-height:1}
 .pair .head h3{font-size:28px}
+.pair .sexo{display:inline-block;margin-top:6px;background:var(--gold);color:#2a1d02;font-weight:800;border-radius:999px;padding:4px 12px;font-size:15px}
 .pair .head .mystery{width:72px;height:72px;flex:none;border-radius:20px;background:var(--bg2);border:2px dashed var(--gold);color:var(--gold);display:grid;place-items:center;font-family:"Lilita One";font-size:46px;animation:bob 2.6s ease-in-out infinite}
 .pair .other{margin-top:12px;color:var(--mute)}
 .pair .other b{color:var(--ink)}
@@ -191,6 +200,12 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
     <p class="hint">Nome ou apelido. Ninguém vai ver, só quem organiza.</p>
     <label for="nome">Nome ou apelido</label>
     <input class="in" id="nome" name="nome" maxlength="30" autocomplete="given-name" placeholder="Ex.: Tia Cida">
+    <fieldset class="sex">
+      <legend>Você é:</legend>
+      <label><input type="radio" name="genero" id="g-m" value="M"><span>Masculino</span></label>
+      <label><input type="radio" name="genero" id="g-f" value="F"><span>Feminino</span></label>
+    </fieldset>
+    <p class="hint" style="margin:8px 0 0">Teu par só fica sabendo isso, pra acertar no presente.</p>
     <p class="err" id="e-1" role="alert"></p>
     <div class="actions"><button class="btn main" type="submit">Continuar</button></div>
   </form>
@@ -269,9 +284,9 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
 </section>
 
 </main>
-<script src="config.js?v=5"></script>
-<script src="assets/fx.js?v=5"></script>
-<script src="assets/api.js?v=5"></script>
-<script src="assets/app.js?v=5"></script>
+<script src="config.js?v=6"></script>
+<script src="assets/fx.js?v=6"></script>
+<script src="assets/api.js?v=6"></script>
+<script src="assets/app.js?v=6"></script>
 </body>
 </html>
