@@ -7,7 +7,7 @@
 <meta name="description" content="O amigo secreto da família: preenche tua ficha, guarda o código e descobre teu par.">
 <meta name="theme-color" content="#0b2a1f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <style>
 /* HERO */
 .hero{padding:34px 0 10px;display:grid;gap:18px;justify-items:center;text-align:center}
@@ -78,13 +78,13 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
 .face.back .em{font-size:96px;line-height:1.1}
 .face.back .an{font-family:"Lilita One";font-size:36px}
 .face.back small{font-weight:700;color:#4e6b5e}
-.code{font-family:"Lilita One";font-size:clamp(34px,10vw,44px);letter-spacing:3px;background:var(--bg);color:var(--gold);border-radius:14px;padding:6px 14px;margin-top:6px}
+.code{font-family:"Lilita One";font-size:clamp(44px,13vw,56px);letter-spacing:8px;background:var(--bg);color:var(--gold);border-radius:14px;padding:6px 14px;margin-top:6px}
 .done{text-align:center}
 .done h2{font-size:38px;margin:18px 0 4px}
 .keep{font-size:18px;margin:16px auto 0;max-width:34ch;font-weight:700}
 
 /* CONSULTA */
-.codein{text-transform:uppercase;letter-spacing:4px;text-align:center;font-family:"Lilita One";font-size:30px}
+.codein{text-transform:uppercase;letter-spacing:10px;font-size:40px!important;text-align:center;font-family:"Lilita One"}
 .me{text-align:center;padding:24px 0}
 .me .em{font-size:92px;line-height:1.1;display:inline-block;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -240,7 +240,7 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
   <div class="top"><a class="back btn ghost" style="width:48px;min-height:48px;padding:0" href="#" aria-label="Voltar">←</a><h2>Já preenchi</h2></div>
   <form id="f-cod" novalidate style="margin-top:20px">
     <label for="cod">Teu código secreto</label>
-    <input class="in codein" id="cod" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">
+    <input class="in codein" id="cod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
     <p class="err" id="e-cod" role="alert"></p>
     <div class="actions"><button class="btn main" type="submit">Entrar</button></div>
   </form>
@@ -267,9 +267,9 @@ footer{color:var(--mute);text-align:center;padding:40px 0 30px;font-size:14px}
 </section>
 
 </main>
-<script src="config.js?v=2"></script>
-<script src="assets/fx.js?v=2"></script>
-<script src="assets/api.js?v=2"></script>
-<script src="assets/app.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="assets/fx.js?v=3"></script>
+<script src="assets/api.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>

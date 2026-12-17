@@ -116,14 +116,12 @@
 
   // ---------------- consulta pelo código ----------------
   $('cod').addEventListener('input', e => {
-    let v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-    if (v.length > 4) v = v.slice(0, 4) + '-' + v.slice(4);
-    e.target.value = v;
+    e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
   });
   $('f-cod').addEventListener('submit', async e => {
     e.preventDefault();
     const v = $('cod').value;
-    if (v.replace('-', '').length !== 8) { $('e-cod').textContent = 'O código tem 8 letras/números, tipo ABCD-1234.'; $('cod').classList.add('bad'); return; }
+    if (v.length !== 4) { $('e-cod').textContent = 'O código tem 4 letras/números, tipo K7ZM.'; $('cod').classList.add('bad'); return; }
     $('cod').classList.remove('bad'); $('e-cod').textContent = '';
     const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Procurando…';
     try {

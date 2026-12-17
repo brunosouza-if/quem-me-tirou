@@ -114,21 +114,20 @@ begin
   insert into qmt.tentativas (chave) values (k);
 end $$;
 
--- Código privado: XXXX-XXXX, 32 símbolos sem letras confusas (~1 trilhão de combinações)
-create function qmt.novo_codigo() returns text language plpgsql volatile as $$
+-- Código privado: 4 caracteres, 32 símbolos sem letras confusas (~1 milhão de combinações;
+-- com o freio de 20 consultas a cada 10 min por IP, chutar não funciona)
+create or replace function qmt.novo_codigo() returns text language plpgsql volatile as $$
 declare abc text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; b bytea; s text := ''; i int;
 begin
-  b := extensions.gen_random_bytes(8);
-  for i in 0..7 loop
+  b := extensions.gen_random_bytes(4);
+  for i in 0..3 loop
     s := s || substr(abc, (get_byte(b, i) % 32) + 1, 1);
-    if i = 3 then s := s || '-'; end if;
   end loop;
   return s;
 end $$;
 
-create function qmt.limpa_codigo(c text) returns text language sql immutable as $$
-  select case when length(x) = 8 then substr(x,1,4) || '-' || substr(x,5,4) else x end
-  from (select regexp_replace(upper(coalesce(c,'')), '[^A-Z0-9]', '', 'g') as x) s
+create or replace function qmt.limpa_codigo(c text) returns text language sql immutable as $$
+  select regexp_replace(upper(coalesce(c,'')), '[^A-Z0-9]', '', 'g')
 $$;
 
 create function qmt.hash_token(t text) returns text language sql immutable as $$
