@@ -60,12 +60,12 @@ exception when undefined_object then null; end $$;
 -- ---------------------------------------------------------------------
 -- Constantes do jogo
 -- ---------------------------------------------------------------------
-create function qmt.frases() returns table (num int, pergunta text, resposta text)
+create or replace function qmt.frases() returns table (num int, pergunta text, resposta text)
 language sql immutable as $$
   values
     (1, 'Eu sou o Brasil sem imposto',          'Cheguei, eu sou o Lula!'),
     (2, 'Eu sou o calma aí',                    'Eu sou o calabreso!'),
-    (3, 'Eu sou o 9 dedos',                     'Eu sou o dedo que te falta!'),
+    (3, 'Eu sou a pizza sem recheio',           'Eu sou o recheio dessa pizza'),
     (4, 'Eu sou o pavê esperando a pergunta',   'É pra ver ou pra comer?'),
     (5, 'Eu sou o Natal sem peru',              'Eu sou o peru desse Natal!'),
     (6, 'Eu sou o churrasco sem cerveja',       'Eu sou a cerveja desse churrasco!')
